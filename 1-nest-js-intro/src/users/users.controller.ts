@@ -1,4 +1,4 @@
-import { Controller, Get, Post } from "@nestjs/common";
+import { Controller, Get, Param, Post } from "@nestjs/common";
 import { UsersService } from "./users.service.js";
 
 //http://localhost:3000/users
@@ -10,7 +10,15 @@ export class UsersController {
         const usersService = new UsersService();
         return usersService.getAllUsers();
     }
+//http://localhost:3000/users/101
+    @Get(':id')
+    getUserById(@Param('id') id: string) {
+        console.log(id);
+        const usersService = new UsersService();
+        return usersService.getUserById(Number(id));
+    }
 
+//http://localhost:3000/users
     @Post()
     createUser() {
         // harded user ususally request come with data in above line
