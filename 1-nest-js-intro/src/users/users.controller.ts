@@ -1,6 +1,8 @@
 import { Controller, Get, Param, Post, Query } from "@nestjs/common";
 import { UsersService } from "./users.service.js";
-import { ParseIntPipe , DefaultValuePipe} from "@nestjs/common";
+import { ParseIntPipe , DefaultValuePipe, } from "@nestjs/common";
+import { Body, ValidationPipe } from "@nestjs/common";
+import { CreateUserDto } from "./create-user.dto.js";
 
 //http://localhost:3000/users
 
@@ -28,10 +30,11 @@ export class UsersController {
 
 //http://localhost:3000/users
     @Post()
-    createUser() {
-        // harded user ususally request come with data in above line
-        const user = {id: 3, name: 'jane', age: 32, gender: 'female', isMarried: true};
-        return this.usersService.createUser(user);
+    createUser(@Body(new ValidationPipe()) user: CreateUserDto) {
+        return "new user saved successfully";
+       
+        
+        
         
     }
             
