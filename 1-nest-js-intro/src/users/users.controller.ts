@@ -1,9 +1,10 @@
-import { Controller, Get, Param, Post, Query } from "@nestjs/common";
+import { Controller, Get, Param, Patch, Post, Query } from "@nestjs/common";
 import { UsersService } from "./users.service.js";
 import { ParseIntPipe , DefaultValuePipe, ParseBoolPipe } from "@nestjs/common";
 import { Body, ValidationPipe } from "@nestjs/common";
 import { CreateUserDto } from "./dtos/create-user.dto.js";
 import { GetUserParamDto } from "./dtos/get-user-param.dto.js";
+import { UpdateUserDto } from "./dtos/update-user.dto.js";
 
 //http://localhost:3000/users
 
@@ -43,6 +44,11 @@ export class UsersController {
         
         
     }
-            
+     
+    @Patch()
+    updateUser(@Body() user: UpdateUserDto) {
+        console.log(user);
+        return "user updated successfully";
+    }
 
 }
