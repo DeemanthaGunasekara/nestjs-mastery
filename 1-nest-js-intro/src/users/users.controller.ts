@@ -30,7 +30,7 @@ export class UsersController {
 
 //http://localhost:3000/users
     @Post()
-    createUser(@Body(new ValidationPipe()) user: CreateUserDto) {
+    createUser(@Body() user: CreateUserDto) {
         return "new user saved successfully";
        
         
