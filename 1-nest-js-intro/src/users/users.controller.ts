@@ -18,8 +18,7 @@ export class UsersController {
     @Get('{isMarried}')
     getUsers(@Query('limit',new DefaultValuePipe(10),ParseIntPipe) limit: number, 
             @Query('page',new DefaultValuePipe(1),ParseIntPipe) page: number,
-            @Param () param: GetUserParamDto
-            ) 
+            @Param () param: GetUserParamDto)       
             {
         
         
