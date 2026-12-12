@@ -31,6 +31,7 @@ export class UsersController {
 //http://localhost:3000/users
     @Post()
     createUser(@Body() user: CreateUserDto) {
+        console.log( user instanceof CreateUserDto);
         return "new user saved successfully";
        
         
