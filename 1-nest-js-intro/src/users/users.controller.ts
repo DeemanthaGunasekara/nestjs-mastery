@@ -10,10 +10,8 @@ import { UpdateUserDto } from "./dtos/update-user.dto.js";
 
 @Controller("users")
 export class UsersController {
-    usersService: UsersService;
-
-    constructor() {
-        this.usersService = new UsersService();
+    constructor(private usersService: UsersService) {
+        
     }
 
 
@@ -23,7 +21,7 @@ export class UsersController {
             @Param () param: GetUserParamDto
             ) 
             {
-        console.log(param);
+        
         
         
         return this.usersService.getAllUsers();
