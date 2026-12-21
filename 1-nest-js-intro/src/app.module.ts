@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { UsersModule } from './users/users.module.js';
 import { TweetModule } from './tweet/tweet.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import {TypeOrmModule} from '@nestjs/typeorm';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,8 +19,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: '1-nest-js-intro',
     }),
-    UsersModule,TweetModule, AuthModule,
-  ],
+    UsersModule,TweetModule, AuthModule,TypeOrmModule.forRoot({
+      type: 'postgres',
+      entities:[],
+      synchronize: true,
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: '1234',
+      database: 'nestjs'
+    })],
+
+  
   controllers: [AppController],
   providers: [AppService],
 })

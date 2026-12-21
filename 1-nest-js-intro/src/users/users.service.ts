@@ -7,7 +7,7 @@ export class UsersService{
 constructor(
   @Inject(forwardRef(() => AuthService))
   private readonly authService: import('../auth/auth.service.js').AuthService,
-) {}
+) {}   
 
       users: {id: number, name: string, email: string, gender: string, isMarried: boolean, password: string}[] = [
         {id: 1, name: 'john', email: 'john@example.com', gender: 'male', isMarried: false, password: 'password123'},
