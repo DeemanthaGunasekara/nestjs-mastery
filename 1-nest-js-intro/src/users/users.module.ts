@@ -6,7 +6,7 @@ import { AuthModule } from "../auth/auth.module.js";
 @Module({
     controllers: [UsersController],
     providers: [UsersService],
-    imports: [forwardRef(() => AuthModule)],
+    
     exports: [UsersService]
 })
 export class UsersModule {  
