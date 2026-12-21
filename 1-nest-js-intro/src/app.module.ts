@@ -6,6 +6,7 @@ import { UsersModule } from './users/users.module.js';
 import { TweetModule } from './tweet/tweet.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import {TypeOrmModule} from '@nestjs/typeorm';
+import { User } from './users/user.entity.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -24,7 +25,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [],
       useFactory: () => ({
         type: 'postgres',
-        entities: [],
+        entities: [User],
         synchronize: true,
         host: 'localhost',
         port: 5432,
