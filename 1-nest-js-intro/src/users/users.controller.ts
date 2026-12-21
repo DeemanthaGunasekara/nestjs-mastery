@@ -15,13 +15,15 @@ export class UsersController {
     }
 
 
-    @Get('{isMarried}')
+    @Get()
     getUsers()       
             {
+                return this.usersService.getAllUsers();
+            }
         
         
         
-    }
+    
 //http://localhost:3000/users/101
    
 

@@ -1,7 +1,7 @@
 import { Injectable, Inject,forwardRef } from "@nestjs/common";
 import { AuthService } from "../auth/auth.service.js";
 import { User } from "./user.entity.js";
-import { Repository } from "typeorm/browser/repository/Repository.js";
+import { Repository } from "typeorm";
 import { inject } from "vitest";
 import { InjectRepository } from "@nestjs/typeorm";
 import { CreateUserDto } from "./dtos/create-user.dto.js";
@@ -15,6 +15,7 @@ constructor(
 ){}     
 
     getAllUsers() {
+        return this.userRepository.find();
         
     }   
 
