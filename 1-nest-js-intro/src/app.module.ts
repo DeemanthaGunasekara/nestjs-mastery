@@ -19,16 +19,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: '1-nest-js-intro',
     }),
-    UsersModule,TweetModule, AuthModule,TypeOrmModule.forRoot({
-      type: 'postgres',
-      entities:[],
-      synchronize: true,
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: '1234',
-      database: 'nestjs'
-    })],
+    UsersModule,TweetModule, AuthModule,TypeOrmModule.forRootAsync({
+      useFactory: () => ({
+        type: 'postgres',
+        entities: [],
+        synchronize: true,
+        host: 'localhost',
+        port: 5432,
+        username: 'postgres',
+        password: '1234',
+        database: 'nestjs'
+    })})
+  ],
 
   
   controllers: [AppController],
