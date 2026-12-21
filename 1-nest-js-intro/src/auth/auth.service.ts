@@ -11,11 +11,7 @@ constructor(
 
 
     login(email: string, password: string) {
-        const user = this.usersService.users.find(u => u.email === email && u.password === password);
-        if (user) {
-            this.isAuthenticated = true;
-            return 'My Token';
-        }
+        
         return 'Invalid credentials';
     }
 }
