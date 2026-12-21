@@ -1,5 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
+
 @Entity()
 export class User {
 
@@ -7,19 +8,40 @@ export class User {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column()
+    @Column({
+        type: 'varchar',
+        nullable: false,
+        length: 100
+    })
     firstname: string;
 
-    @Column()
+    @Column({
+        type: 'varchar',
+        nullable: false,
+        length: 100
+    })
     lastname: string;
 
-    @Column()
+    @Column({
+        type: 'varchar',
+        nullable: true,
+        length: 10
+    })
     gender: string;
 
-    @Column()
+    @Column({           
+        type: 'varchar',
+        nullable: false,
+        length: 100,
+        unique: true
+    })
     email: string;
 
-    @Column()
+    @Column({
+        type: 'varchar',
+        nullable: false,
+        length: 100
+    })
     password: string;
 
 
