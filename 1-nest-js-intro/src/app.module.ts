@@ -20,6 +20,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: '1-nest-js-intro',
     }),
     UsersModule,TweetModule, AuthModule,TypeOrmModule.forRootAsync({
+      imports: [],
+      inject: [],
       useFactory: () => ({
         type: 'postgres',
         entities: [],
