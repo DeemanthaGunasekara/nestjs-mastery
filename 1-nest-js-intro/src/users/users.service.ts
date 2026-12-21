@@ -1,8 +1,14 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Inject,forwardRef } from "@nestjs/common";
+import { AuthService } from "../auth/auth.service.js";
 
 
 @Injectable()
 export class UsersService{
+constructor(
+  @Inject(forwardRef(() => AuthService))
+  private readonly authService: import('../auth/auth.service.js').AuthService,
+) {}
+
       users: {id: number, name: string, email: string, gender: string, isMarried: boolean, password: string}[] = [
         {id: 1, name: 'john', email: 'john@example.com', gender: 'male', isMarried: false, password: 'password123'},
         {id: 2, name: 'smith', email: 'smith@example.com', gender: 'male', isMarried: true, password: 'password456'},
@@ -10,7 +16,10 @@ export class UsersService{
     ]
 
     getAllUsers() {
-        return this.users;
+        if(this.authService.isAuthenticated) {
+            return this.users;
+        }
+        return 'Unauthorized';
     }
 
     getUserById(id: Number) {
