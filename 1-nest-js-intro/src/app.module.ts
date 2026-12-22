@@ -7,6 +7,7 @@ import { TweetModule } from './tweet/tweet.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import {TypeOrmModule} from '@nestjs/typeorm';
 import { User } from './users/user.entity.js';
+import { ProfileModule } from './profile/profile.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -32,7 +33,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
         username: 'postgres',
         password: '1234',
         database: 'nestjs'
-    })})
+    })}), ProfileModule
   ],
 
   
