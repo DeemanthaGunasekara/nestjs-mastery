@@ -5,6 +5,7 @@ import { Repository } from "typeorm";
 import { inject } from "vitest";
 import { InjectRepository } from "@nestjs/typeorm";
 import { CreateUserDto } from "./dtos/create-user.dto.js";
+import { Profile } from "../profile/profile.entity.js";
 
 
 @Injectable()
@@ -12,6 +13,10 @@ export class UsersService{
 constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+
+    @InjectRepository(Profile)
+    private profileRepository: Repository<Profile>,
+
 ){}     
 
     getAllUsers() {
@@ -20,21 +25,19 @@ constructor(
     }   
 
     public async createUser(userDto: CreateUserDto) {
-        //validate if user exits, then not insert 
-        const user = await this.userRepository.findOne({
-            where: { email: userDto.email }
-        });
+        //create profile
+        userDto.profile = userDto.profile ?? {};
+        let profile = this.profileRepository.create(userDto.profile);
+        await this.profileRepository.save(profile);
 
-        // return error
+        //create user
+        let user = this.userRepository.create(userDto) 
 
-        if (user) {
-            return 'User with this email already exists';
-        }
+        //set the profile 
+        user.profile = profile;
 
-        //if not create user and return success message
-        const newUser = this.userRepository.create(userDto);
-        await this.userRepository.save(newUser);
-        return 'User created successfully';
+        //save the user
+        return await this.userRepository.save(user);
     }
 
 }
