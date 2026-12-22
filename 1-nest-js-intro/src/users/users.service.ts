@@ -20,12 +20,7 @@ constructor(
 ){}     
 
     getAllUsers() {
-        return this.userRepository.find(
-            {relations:{
-                profile : true
-            
-            }}
-        );
+        return this.userRepository.find(     );
         
     }   
 
