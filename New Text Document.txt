@@ -6,3 +6,15 @@
     "isMarried": false 
 
 }
+
+
+{
+    "email": "john@example.com",
+    "password": "password123"
+}
+
+{
+    "username":"johnsmith",
+    "email": "john@email.com",
+    "password":"1234",
+}
