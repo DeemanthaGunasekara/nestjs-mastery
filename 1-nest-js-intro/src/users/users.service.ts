@@ -39,4 +39,25 @@ constructor(
         return await this.userRepository.save(user);
     }
 
+
+    public async deleteUser(id:number){
+        //find user with id
+        let user = await this.userRepository.findOneBy({id});
+
+        //delete user
+        await this.userRepository.delete(id);
+
+        //delete profile
+        if(user && user.profile){
+            await this.profileRepository.delete(user.profile.id);
+
+
+        }
+
+        //send reponse
+        return {deleted: true}
+
+
+    }
+
 }

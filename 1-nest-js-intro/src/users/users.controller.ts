@@ -3,6 +3,7 @@ import { UsersService } from "./users.service.js";
 import { ParseIntPipe , DefaultValuePipe, ParseBoolPipe } from "@nestjs/common";
 import { Body, ValidationPipe } from "@nestjs/common";
 import { CreateUserDto } from "./dtos/create-user.dto.js";
+import { Delete } from "@nestjs/common";
 
 
 //http://localhost:3000/users
@@ -35,6 +36,13 @@ export class UsersController {
     @Patch()
     updateUser() {
         
+    }
+
+    @Delete(':id')
+    public deleteUser(@Param('id',ParseIntPipe)id:number){
+            this.usersService.deleteUser(id)
+
+
     }
 
 }
