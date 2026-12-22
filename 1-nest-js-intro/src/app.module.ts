@@ -26,7 +26,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [],
       useFactory: () => ({
         type: 'postgres',
-        entities: [User],
+        //entities: [User],
+        autoLoadEntities:true,
         synchronize: true,
         host: 'localhost',
         port: 5432,

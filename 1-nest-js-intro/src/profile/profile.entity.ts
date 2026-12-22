@@ -7,14 +7,14 @@ export class Profile {
 
     @Column({
         type: 'varchar',
-        nullable: false,
+        nullable: true,
         length: 100
     })
     firstname: string;
 
     @Column({
         type: 'varchar',
-        nullable: false,
+        nullable: true,
         length: 100
     })
     lastname: string;
