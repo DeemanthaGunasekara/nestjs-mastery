@@ -35,9 +35,9 @@ export class User {
     })
     password: string;
 
-    @OneToOne(() => Profile,{
+    @OneToOne(() => Profile, (profile)=>profile.user,{
         cascade :['insert'],
-        eager: true
+        
     }
     )
     @JoinColumn()
