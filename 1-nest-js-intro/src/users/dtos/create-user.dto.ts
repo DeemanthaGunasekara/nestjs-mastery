@@ -22,7 +22,7 @@ export class CreateUserDto {
 
 
     @IsOptional()
-    profile: CreateProfileDto | null
+    profile: CreateProfileDto;
 
     
 }   
