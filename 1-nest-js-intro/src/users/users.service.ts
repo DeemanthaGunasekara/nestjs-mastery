@@ -27,14 +27,13 @@ constructor(
     public async createUser(userDto: CreateUserDto) {
         //create profile
         userDto.profile = userDto.profile ?? {};
-        let profile = this.profileRepository.create(userDto.profile);
-        await this.profileRepository.save(profile);
+        
 
         //create user
         let user = this.userRepository.create(userDto) 
 
         //set the profile 
-        user.profile = profile;
+      //  user.profile = profile;
 
         //save the user
         return await this.userRepository.save(user);
