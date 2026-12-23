@@ -18,3 +18,14 @@
     "email": "john@email.com",
     "password":"1234",
 }
+
+{
+    "username":"johnsmith",
+    "email": "john@email.com",
+    "password":"1tdrtf234",
+    "profile":{
+        "firstname":"vivek",
+        "lastname":"gupta",
+        "gender":"male"
+    }
+}
