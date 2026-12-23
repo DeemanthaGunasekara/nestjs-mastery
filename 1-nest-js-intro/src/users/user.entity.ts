@@ -39,8 +39,7 @@ export class User {
         cascade :['insert'],
         
     }
-    )
-    @JoinColumn()
+    )    
     profile?: Profile;
 
 

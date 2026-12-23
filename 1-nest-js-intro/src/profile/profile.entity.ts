@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm'; 
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm'; 
 import { User } from '../users/user.entity.js';
 
 @Entity()
@@ -48,6 +48,7 @@ export class Profile {
     profileImage: string;
 
     @OneToOne(() => User, (user) => user.profile)
+    @JoinColumn()
     user: Relation<User>;
 
 }
