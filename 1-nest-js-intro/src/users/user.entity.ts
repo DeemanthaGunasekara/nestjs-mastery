@@ -1,6 +1,7 @@
 import { profile } from 'console';
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, OneToOne, JoinColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, OneToOne, JoinColumn, OneToMany } from 'typeorm';
 import { Profile } from '../profile/profile.entity.js';
+import { Tweet } from '../tweet/tweet.entity.js';
 
 
 @Entity()
@@ -41,6 +42,9 @@ export class User {
     }
     )    
     profile?: Profile;
+
+    @OneToMany(()=> Tweet,(tweet)=>tweet.user)
+    tweets: Tweet[]
 
 
     @CreateDateColumn()
