@@ -1,6 +1,7 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { TweetService } from './tweet.service.js';
 import { Param ,ParseIntPipe} from '@nestjs/common';
+import { CreateTweetDto } from './dtos/create-tweet.dto.js';
 
 
 //http://localhost:3000/tweet
@@ -14,5 +15,13 @@ export class TweetController {
 public GetTweets(@Param('userId', ParseIntPipe) userId: number){
     return this.tweetService.getTweet(userId);
 
+
+
 }
+
+@Post()
+public CreateTweet(@Body() tweet: CreateTweetDto){
+    return this.tweetService.CreateTweet(tweet);
+}
+
 }

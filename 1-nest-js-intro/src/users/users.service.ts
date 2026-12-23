@@ -51,13 +51,17 @@ constructor(
         //delete user
         await this.userRepository.delete(id);
 
-        //delete profile
+        //send reponse
         
         return {deleted: true}
 
         }
 
-        //send reponse
+        public async FindUserById(id:number){
+           return await this.userRepository.findOneBy({id})
+        }
+
+        
         
 
 
