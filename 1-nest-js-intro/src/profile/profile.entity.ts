@@ -47,7 +47,7 @@ export class Profile {
     })
     profileImage: string;
 
-    @OneToOne(() => User, (user) => user.profile)
+    @OneToOne(() => User, (user) => user.profile,{onDelete:'CASCADE'})
     @JoinColumn()
     user: Relation<User>;
 
