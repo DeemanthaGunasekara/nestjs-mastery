@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn ,type Relation} from "typeorm";
 import { User } from "../users/user.entity.js";
 
 
@@ -26,7 +26,7 @@ export class Tweet{
     updatedAt: Date;
 
     @ManyToOne(()=> User,(user)=>user.tweets)
-    user: User;
+    user: Relation<User>;
 
 
 }
